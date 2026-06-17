@@ -102,6 +102,7 @@ export default function Dashboard() {
       ) : (
         <>
           {/* Stats Cards */}
+          <div data-testid="dashboard-stats">
           {user?.role === "peminjam" ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
               <StatCard label="Total Peminjaman" value={stats?.total_peminjaman} icon={ClipboardList} color="text-blue-600" bg="bg-blue-50" testId="stat-total" />
@@ -125,6 +126,7 @@ export default function Dashboard() {
               <StatCard label="Total Pengguna" value={stats?.total_users} icon={Users} color="text-teal-600" bg="bg-teal-50" testId="stat-users" />
             </div>
           )}
+          </div>
         </>
       )}
 
