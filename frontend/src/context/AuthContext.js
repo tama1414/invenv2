@@ -11,6 +11,20 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     checkAuth();
+
+    // Global axios interceptor: jika 401, reset user (paksa re-login)
+    const interceptorId = axios.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        if (error.response?.status === 401 && !error.config?.url?.includes("/auth/")) {
+          setUser(null);
+        }
+        return Promise.reject(error);
+      }
+    );
+    return () => {
+      axios.interceptors.response.eject(interceptorId);
+    };
   }, []);
 
   const checkAuth = async () => {
@@ -35,7 +49,9 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    await axios.post(`${API}/auth/logout`, {}, { withCredentials: true });
+    try {
+      await axios.post(`${API}/auth/logout`, {}, { withCredentials: true });
+    } catch {}
     setUser(null);
   };
 
