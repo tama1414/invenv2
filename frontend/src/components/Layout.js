@@ -11,8 +11,9 @@ import {
   LogOut,
   Menu,
   X,
-  ChevronRight,
 } from "lucide-react";
+
+const LOGO_URL = "https://customer-assets.emergentagent.com/job_peminjam-role-access/artifacts/3omjb3uk_download__2_-removebg-preview.png";
 
 const ROLE_LABELS = {
   admin: "Administrator",
@@ -61,14 +62,12 @@ function Sidebar({ onClose }) {
       {/* Brand */}
       <div className="flex items-center justify-between p-4 border-b border-slate-200">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 bg-blue-600 rounded-md flex items-center justify-center flex-shrink-0">
-            <Package className="w-5 h-5 text-white" />
-          </div>
+          <img src={LOGO_URL} alt="Logo" className="w-9 h-9 object-contain flex-shrink-0" />
           <div>
-            <p className="font-bold text-slate-900 text-sm leading-none" style={{ fontFamily: "Manrope, sans-serif" }}>
-              SII Website
+            <p className="font-bold text-slate-900 text-sm leading-tight" style={{ fontFamily: "Manrope, sans-serif" }}>
+              Sistem Inventaris
             </p>
-            <p className="text-xs text-slate-400 mt-0.5">Sistem Inventory</p>
+            <p className="text-xs text-slate-400 mt-0.5">Kepolisian</p>
           </div>
         </div>
         {onClose && (
@@ -201,11 +200,9 @@ export default function Layout({ children }) {
             <Menu className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-blue-600 rounded flex items-center justify-center">
-              <Package className="w-4 h-4 text-white" />
-            </div>
+            <img src={LOGO_URL} alt="Logo" className="w-6 h-6 object-contain" />
             <span className="font-bold text-slate-900 text-sm" style={{ fontFamily: "Manrope, sans-serif" }}>
-              SII Website
+              Sistem Inventaris Kepolisian
             </span>
           </div>
         </div>

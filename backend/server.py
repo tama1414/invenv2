@@ -178,11 +178,13 @@ async def login(data: LoginRequest, response: Response):
     access_token = create_access_token(user_id, user["email"])
     refresh_token = create_refresh_token(user_id)
 
-    response.set_cookie(key="access_token", value=access_token, httponly=True, secure=False, samesite="lax", max_age=28800, path="/")
-    response.set_cookie(key="refresh_token", value=refresh_token, httponly=True, secure=False, samesite="lax", max_age=604800, path="/")
+    response.set_cookie(key="access_token", value=access_token, httponly=True, secure=True, samesite="none", max_age=28800, path="/")
+    response.set_cookie(key="refresh_token", value=refresh_token, httponly=True, secure=True, samesite="none", max_age=604800, path="/")
 
     result = serialize_doc(user)
     result.pop("password_hash", None)
+    # Sertakan access_token di response agar frontend bisa gunakan sebagai Bearer token
+    result["access_token"] = access_token
     return result
 
 @api_router.post("/auth/logout")

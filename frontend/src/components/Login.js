@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
-import { Package, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
+
+const LOGO_URL = "https://customer-assets.emergentagent.com/job_peminjam-role-access/artifacts/3omjb3uk_download__2_-removebg-preview.png";
 
 export default function Login() {
   const { login } = useAuth();
@@ -37,16 +39,14 @@ export default function Login() {
       <div className="hidden lg:flex lg:w-1/2 relative bg-slate-900 overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1771530789155-b1f03fbf82b5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwyfHxjbGVhbiUyMG1vZGVybiUyMHdhcmVob3VzZXxlbnwwfHx8fDE3ODE3MTc1MjB8MA&ixlib=rb-4.1.0&q=85"
-          alt="Warehouse"
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
+          alt="Background"
+          className="absolute inset-0 w-full h-full object-cover opacity-30"
         />
         <div className="relative z-10 flex flex-col justify-between p-10 w-full">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-600 rounded-md flex items-center justify-center">
-              <Package className="w-6 h-6 text-white" />
-            </div>
+            <img src={LOGO_URL} alt="Logo Bareskrim" className="w-12 h-12 object-contain" />
             <span className="text-white font-bold text-xl" style={{ fontFamily: "Manrope, sans-serif" }}>
-              SII Berbasis Website
+              Sistem Inventaris Kepolisian
             </span>
           </div>
           <div>
@@ -54,7 +54,7 @@ export default function Login() {
               className="text-4xl font-bold text-white mb-4 leading-tight"
               style={{ fontFamily: "Manrope, sans-serif" }}
             >
-              Sistem Informasi<br />Inventory
+              Sistem Inventaris<br />Kepolisian
             </h1>
             <p className="text-slate-300 text-lg leading-relaxed">
               Kelola inventaris, peminjaman, dan pengembalian barang secara efisien dan terorganisir.
@@ -80,34 +80,32 @@ export default function Login() {
       {/* Right Panel - Login Form */}
       <div className="flex-1 flex items-center justify-center p-8 bg-slate-50">
         <div className="w-full max-w-md">
+          {/* Mobile Brand */}
           <div className="lg:hidden flex items-center gap-3 mb-8">
-            <div className="w-9 h-9 bg-blue-600 rounded-md flex items-center justify-center">
-              <Package className="w-5 h-5 text-white" />
-            </div>
+            <img src={LOGO_URL} alt="Logo" className="w-10 h-10 object-contain" />
             <span className="font-bold text-lg text-slate-900" style={{ fontFamily: "Manrope, sans-serif" }}>
-              SII Berbasis Website
+              Sistem Inventaris Kepolisian
             </span>
           </div>
 
           <div className="bg-white rounded-lg border border-slate-200 shadow-sm p-8">
-            <div className="mb-6">
+            {/* Logo + Title */}
+            <div className="flex flex-col items-center mb-6">
+              <img src={LOGO_URL} alt="Logo Bareskrim" className="w-20 h-20 object-contain mb-3" />
               <h2
-                className="text-2xl font-bold text-slate-900 mb-1"
+                className="text-xl font-bold text-slate-900 text-center"
                 style={{ fontFamily: "Manrope, sans-serif" }}
               >
-                Selamat Datang
+                Sistem Inventaris Kepolisian
               </h2>
-              <p className="text-slate-500 text-sm">
-                Masuk ke sistem informasi inventory
+              <p className="text-slate-500 text-sm mt-1 text-center">
+                Masuk ke sistem informasi inventaris
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-slate-700 mb-1"
-                >
+                <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
                   Email
                 </label>
                 <input
@@ -123,10 +121,7 @@ export default function Login() {
               </div>
 
               <div>
-                <label
-                  htmlFor="password"
-                  className="block text-sm font-medium text-slate-700 mb-1"
-                >
+                <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-1">
                   Password
                 </label>
                 <div className="relative">
@@ -179,7 +174,7 @@ export default function Login() {
 
             <div className="mt-6 pt-5 border-t border-slate-100">
               <p className="text-xs text-slate-400 text-center mb-2">Akun Demo:</p>
-              <div className="grid grid-cols-3 gap-2 text-xs">
+              <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="bg-slate-50 rounded p-2 text-center">
                   <p className="font-semibold text-slate-700">Admin</p>
                   <p className="text-slate-500">admin@inventory.com</p>
@@ -189,11 +184,6 @@ export default function Login() {
                   <p className="font-semibold text-slate-700">Petugas</p>
                   <p className="text-slate-500">petugas@inventory.com</p>
                   <p className="text-slate-500">petugas123</p>
-                </div>
-                <div className="bg-slate-50 rounded p-2 text-center">
-                  <p className="font-semibold text-slate-700">Peminjam</p>
-                  <p className="text-slate-500">peminjam@inventory.com</p>
-                  <p className="text-slate-500">peminjam123</p>
                 </div>
               </div>
             </div>
