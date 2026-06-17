@@ -3,6 +3,9 @@ import axios from "axios";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
+// Set global axios defaults - selalu kirim cookies
+axios.defaults.withCredentials = true;
+
 export const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
@@ -11,25 +14,11 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     checkAuth();
-
-    // Global axios interceptor: jika 401, reset user (paksa re-login)
-    const interceptorId = axios.interceptors.response.use(
-      (response) => response,
-      (error) => {
-        if (error.response?.status === 401 && !error.config?.url?.includes("/auth/")) {
-          setUser(null);
-        }
-        return Promise.reject(error);
-      }
-    );
-    return () => {
-      axios.interceptors.response.eject(interceptorId);
-    };
   }, []);
 
   const checkAuth = async () => {
     try {
-      const { data } = await axios.get(`${API}/auth/me`, { withCredentials: true });
+      const { data } = await axios.get(`${API}/auth/me`);
       setUser(data);
     } catch {
       setUser(null);
@@ -39,18 +28,14 @@ export function AuthProvider({ children }) {
   };
 
   const login = async (email, password) => {
-    const { data } = await axios.post(
-      `${API}/auth/login`,
-      { email, password },
-      { withCredentials: true }
-    );
+    const { data } = await axios.post(`${API}/auth/login`, { email, password });
     setUser(data);
     return data;
   };
 
   const logout = async () => {
     try {
-      await axios.post(`${API}/auth/logout`, {}, { withCredentials: true });
+      await axios.post(`${API}/auth/logout`);
     } catch {}
     setUser(null);
   };
