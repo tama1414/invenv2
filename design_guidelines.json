@@ -1,0 +1,85 @@
+{
+  "theme": "Light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) tailored for Soft Utility Dashboards",
+  "typography": {
+    "heading_font": "Manrope",
+    "body_font": "IBM Plex Sans",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl tracking-tight font-bold text-slate-900",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-semibold text-slate-900",
+      "h3": "text-xl sm:text-2xl font-medium text-slate-800",
+      "h4": "text-lg sm:text-xl font-medium text-slate-800",
+      "body": "text-base leading-relaxed text-slate-600",
+      "small": "text-sm text-slate-500",
+      "labels": "uppercase text-xs tracking-[0.2em] font-semibold text-slate-500"
+    }
+  },
+  "colors": {
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "surface_hover": "#F1F5F9",
+    "border": "#E2E8F0",
+    "primary": "#2563EB",
+    "primary_hover": "#1D4ED8",
+    "text_main": "#0F172A",
+    "text_muted": "#475569",
+    "status": {
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "error": "#DC2626",
+      "info": "#0284C7"
+    }
+  },
+  "layout_and_spacing": {
+    "container_padding": "p-6 md:p-8",
+    "grid_system": "Control Room Grid (grid-cols-1 md:grid-cols-3 lg:grid-cols-4) with gap-4 or gap-6 for tight data scanability",
+    "border_radius": "rounded-md (6px) or rounded-lg (8px)",
+    "shadows": "shadow-sm for cards, shadow-md on hover"
+  },
+  "components": {
+    "buttons": "Shadcn defaults customized with rounded-md. Primary: bg-blue-600 hover:bg-blue-700 text-white. Use data-testid on all.",
+    "cards": "Flat background (bg-white), 1px solid border (border-slate-200), subtle shadow-sm. No excessive padding, tight content layout.",
+    "tables": "Shadcn tables. High contrast headers with bg-slate-50. Left-aligned text.",
+    "forms": "Shadcn input/select. Required fields clearly marked. Left-aligned labels.",
+    "navigation": "Sidebar for dashboard with solid surface (bg-white) and a right border. Active links highlighted with primary color light background (bg-blue-50 text-blue-700)."
+  },
+  "motion": {
+    "hover": "Transition all interactives: transition-all duration-200 ease-in-out",
+    "page_load": "Subtle fade-in and slide-up for grid items (staggered) if using Framer Motion",
+    "modals": "Fade in with slight scale up"
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Stroke width 2px, crisp, context-aware sizing (w-4 h-4 for inline, w-5 h-5 for menus)"
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1771530789155-b1f03fbf82b5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwyfHxjbGVhbiUyMG1vZGVybiUyMHdhcmVob3VzZXxlbnwwfHx8fDE3ODE3MTc1MjB8MA&ixlib=rb-4.1.0&q=85",
+        "category": "login_background",
+        "description": "Clean empty modern warehouse interior with polished concrete floor, used for login page split layout background with a dark/primary color overlay."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMGJhY2tncm91bmQlMjB3aGl0ZXxlbnwwfHx8fDE3ODE3MTc1MjB8MA&ixlib=rb-4.1.0&q=85",
+        "category": "abstract_texture",
+        "description": "Abstract geometric white background. Can be used for subtle background textures on specific dashboard cards or empty states."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the 'Control Room' grid system for the dashboard sections (dense data, optimal space usage).",
+    "Use 'Manrope' for headings and 'IBM Plex Sans' for body text. Add the corresponding Google Fonts link in index.html.",
+    "Implement Role-Based Access Control (RBAC) perfectly: Admin (sees everything), Petugas (sees inventory & borrowing, hides user management), Peminjam (only sees their own borrowing status and profile). Hide navigation links and protect routes accordingly.",
+    "Ensure the UI language is entirely in Indonesian (e.g., 'Dashboard', 'Manajemen Barang', 'Peminjaman', 'Pengembalian', 'Laporan', 'Manajemen Pengguna').",
+    "Use Shadcn UI components extensively (Cards, Tables, Dialogs, Select, Forms). Override their default large rounded corners (rounded-xl) to rounded-md for a sharper, more professional academic/corporate look.",
+    "CRITICAL: MUST add 'data-testid' to ALL interactive elements (buttons, inputs, menu items, table rows) using kebab-case and role-based names (e.g., 'btn-login', 'input-username', 'menu-inventory', 'table-row-item-1').",
+    "Build the PDF report print functionality. Ensure the layout for reports is clean, tabular, and print-friendly.",
+    "Color constraints: Primary color is a professional blue (#2563EB). DO NOT use teal (#1B93A4) or purple.",
+    "The project uses JavaScript (.js files) not TypeScript. Write valid React JS code."
+  ],
+  "accessibility": {
+    "contrast": "Ensure minimum 4.5:1 ratio for text. Use text-slate-900/slate-700 on white backgrounds.",
+    "focus": "All interactive elements must have a clear focus ring (focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2).",
+    "aria": "Use aria-labels for icon-only buttons or dynamic states."
+  }
+}
